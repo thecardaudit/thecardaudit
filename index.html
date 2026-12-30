@@ -417,6 +417,14 @@ footer .legal button{background:none;border:none;color:var(--dim);text-decoratio
     <div id="blog-index">
       <h2 class="section" id="blog-heading">Blog &amp; guides</h2>
       <p class="section-sub">Plain-English evergreen guides, in dollars instead of marketing fog.</p>
+      <div class="chips" id="blog-filters" role="group" aria-label="Filter guides by category" style="margin-bottom:.6rem">
+        <button type="button" class="chip" aria-pressed="true" data-filter="All">All</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="Basics">Basics</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="Best by Category">Best by Category</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="Business">Business</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="Travel Points">Travel Points</button>
+      </div>
+      <p class="meta" id="blog-count" role="status" style="margin:0 0 1rem"></p>
       <div class="grid grid-3" id="blog-grid"></div>
     </div>
     <div id="blog-article" class="hidden"></div>
@@ -539,7 +547,89 @@ var GUIDES = [
 "Gas and fuel work the same way. A commuter or a small fleet spending $600 a month on fuel leaves real money behind on a generic card — easily $200 a year or more once the spending is routed to a fuel-focused card.",
 "Dining and travel are the categories people overestimate. Two dinners out a month at $70 each is $140 of spending, which earns maybe $8 a month on a strong dining card. Nice, but it should not drive the whole decision unless dining is truly a big line in your budget.",
 "Online shopping is the modern sleeper category. If $700 a month flows through online orders and subscriptions, routing that to the right card can be worth $250 a year without changing a single purchase.",
-"The honest way to decide is with your own numbers, not a ranked list. Add up a normal month by category, run the free calculator, and see which single card wins for your actual spending. Then, if you want every category covered, that is what the Deep Dive is for."]}
+"The honest way to decide is with your own numbers, not a ranked list. Add up a normal month by category, run the free calculator, and see which single card wins for your actual spending. Then, if you want every category covered, that is what the Deep Dive is for."]},
+{slug:"best-card-gas-fuel",title:"Best Card for Gas and Fuel Spending",tag:"Best by category",updated:"December 30, 2026",blurb:"Fuel is boring, steady spending. That is exactly why routing it to the right card pays.",body:[
+"A fill-up is not exciting. Fifty-eight dollars at the pump, a receipt you throw away, and you do it again next week. But boring and steady is perfect rewards spending, because it shows up every single month whether you plan for it or not.",
+"Run the dollars. Say your household spends $320 a month on gas. A basic card returning about a cent and a half per dollar gives you roughly $4.80 a month. A fuel-focused card returning closer to five cents per dollar on gas gives you about $16. That gap is around $134 a year for driving the exact same miles.",
+"Now scale it up. A contractor, a delivery driver, or a family with two long commutes can easily spend $900 a month on fuel. At that level the same gap is worth roughly $31 a month, or about $378 a year. That is a set of tires, paid for by a card choice you made once.",
+"Here is the catch people miss: where you buy fuel matters as much as which card you use. Gas bought at a warehouse club or a grocery-store pump often does not code as gas at all, so the bonus rate never shows up. The same goes for diesel bought at a truck stop that codes as something else. Check a statement after the first month and see what actually posted.",
+"Some fuel cards also cap the bonus. The strong rate might only apply to the first few hundred dollars of gas each month or each quarter, then drop back to the basic rate. A cap is not a dealbreaker, but if you spend $1,200 a month on fuel, you want to know where the ceiling is before you count the money.",
+"And be honest about how much you drive. If you work from home and spend $90 a month on gas, a fuel card might earn you an extra $3 a month over a basic card. That is not worth an annual fee or another account to manage. The right pick depends on your number, not on a headline rate.",
+"Offers, caps, and category rules change, so confirm the current terms on the issuer site before applying. Then put your real monthly fuel number into the free calculator and see whether gas is actually your winning category, or just a loud one."]},
+{slug:"best-card-groceries",title:"Best Card for Groceries",tag:"Best by category",updated:"December 30, 2026",blurb:"For most households the grocery cart is the biggest rewards lever they own.",body:[
+"If I had to guess one category that quietly decides most households' rewards, it would be groceries. Not travel, not dining. The weekly cart.",
+"Picture $210 a week at the store. That is about $910 a month, or nearly $11,000 a year, on food you were buying anyway. On a basic card that might return around $13 a month. On a grocery-focused card returning roughly four to six cents per dollar at supermarkets, the same cart can return $36 to $54 a month. Over a year, that difference can clear $300 without changing a single thing in the cart.",
+"So why do people leave it behind? Usually because of coding. Many grocery bonus rates only apply at traditional supermarkets. Warehouse clubs, superstores, and big-box retailers often code differently, even when the cart is full of food. If most of your $910 goes to a warehouse club, a supermarket card will disappoint you, and a flat-rate card may honestly be the better tool.",
+"Online grocery orders are their own wrinkle. Pickup and delivery from a supermarket sometimes code as groceries and sometimes code as online shopping, depending on the card and how the order is processed. The only way to know is to look at how your first order posts.",
+"Watch for caps here too. Some cards pay the strong grocery rate only up to a set amount each year, then step down. A family spending $1,100 a month will hit a low cap fast, and the card that looked best in January may be ordinary by September.",
+"Annual fees belong in this math as well. A grocery card with a $95 fee needs to earn at least $95 more than your free option just to break even. At $910 a month of true supermarket spending, that is usually easy. At $350 a month, it may not be.",
+"Card offers and grocery definitions change over time, so check the issuer terms before you apply. Start with your last two months of grocery spending, split out warehouse clubs, and run the free calculator. It will tell you in dollars whether groceries should drive your pick."]},
+{slug:"best-card-dining",title:"Best Card for Dining Out",tag:"Best by category",updated:"December 30, 2026",blurb:"Dining rewards feel great. Whether they pay depends on one honest number.",body:[
+"Two dinners out, a couple of takeout nights, coffee on the road. Dining is the category people feel most, which is why dining cards are so easy to sell. Feeling it and funding it are different things.",
+"Say dining runs $260 a month. A strong dining card returning around four cents per dollar earns about $10.40 a month. A basic card earns closer to $3.90. The upgrade is worth roughly $78 a year. Real money, but not life-changing, and not a reason by itself to pay a big annual fee.",
+"Now say dining is $750 a month because of work meals, a big family, or just how you live. That same gap is worth about $225 a year, and dining absolutely deserves its own card in the wallet.",
+"The details matter. Delivery apps, bars, bakeries, and coffee shops do not always code as dining. Some cards count them, some only count sit-down restaurants. If half your dining budget is delivery, check how those charges post before you count on the bonus rate.",
+"One more honest test: never eat out more to earn more. Spending an extra $70 on dinner to earn an extra $2.80 back is not a strategy, it is just a more expensive dinner.",
+"Terms and category definitions change, so confirm them with the issuer before applying. Then enter your real dining number in the free calculator. If dining wins, great. If groceries or gas win by more, believe the dollars."]},
+{slug:"best-card-business-advertising",title:"Best Card for Business Advertising",tag:"Business",updated:"December 30, 2026",blurb:"Ad spend is often a business's biggest card charge. Getting its category right is worth real money.",body:[
+"For a lot of small businesses, advertising is the largest charge that ever hits a card. Not inventory, not fuel. Ads. A local company spending $3,000 a month on search and social ads is putting $36,000 a year through one category, and most owners have never checked what that spending earns.",
+"Here is why it matters, in dollars. At a basic rate of about a cent and a half per dollar, $3,000 of monthly ad spend returns roughly $45. On a business card that rewards advertising at closer to four cents per dollar, the same spend returns about $120. That is a $75 monthly gap, or about $900 a year, from the same ads running the same way.",
+"At $8,000 a month of ad spend, the gap grows to roughly $200 a month. That is $2,400 a year, which for a small business is not points trivia. That is a hire, a repair, or a month of software bills.",
+"But advertising is a category where definitions bite. Some cards reward ads bought directly from search engines and social platforms, but not ads bought through an agency, a freelancer, or a marketing platform that bundles the charge. If your $3,000 goes to an agency that then buys the ads, the charge may not code as advertising at all. Before counting the money, look at how last month's charge actually posted.",
+"Caps matter at business scale too. A strong advertising rate might only apply up to a set amount per year, after which earnings drop. A business spending $10,000 a month will blow through a low cap by spring, and the right answer might be two cards used in sequence, or a flat-rate card with no ceiling.",
+"Cash flow deserves a sentence of its own. Ad spend is volatile, and rewards never justify spending more on ads than the ads return. An extra $1,000 of weak advertising to earn $40 back is still $960 gone. And if a balance ever sits unpaid, interest will erase a year of ad rewards in a hurry. Pay in full, every month, or the category math does not matter.",
+"Employee and virtual cards can help here as well. Giving each ad account its own card number makes charges easier to track and easier to shut off if a platform gets compromised. That is an operations win on top of the rewards win.",
+"Business card offers, category definitions, and caps change, and approval depends on the business and the owner, so confirm current terms with the issuer before applying. If advertising is a big line in your business, run the free calculator with your real number, and if several categories are large at once, that is exactly the routing problem the Deep Dive is built to solve."]},
+{slug:"best-card-travel-spending",title:"Best Card for Travel Spending",tag:"Best by category",updated:"December 30, 2026",blurb:"Flights and hotels are lumpy, expensive charges. The card you put them on should earn its keep.",body:[
+"Travel spending does not arrive in a steady drip. It shows up as a $640 flight, a $920 hotel bill, and a rental car you forgot to budget for. Because the charges are big, the card you choose for them matters more than almost any other swipe.",
+"Start with the simple math. A household spending $6,000 a year on flights and hotels earns about $90 on a basic card. A travel-focused card returning closer to four or five cents per dollar on travel, in points you actually use, can return $240 to $300 of value. The gap can cover a night in a decent hotel.",
+"How you book changes what you earn. Some cards pay their best rate only when you book through the bank's travel portal. That can be fine for flights, but for hotels, portal bookings sometimes do not earn hotel points or count toward elite status, and fixing a reservation can mean dealing with a middleman instead of the hotel. A slightly lower earn rate booked direct is often worth more than a bonus rate with strings.",
+"Then there are the protections, which never show up in a rewards chart. Trip delay coverage, lost-baggage help, and rental-car coverage can be worth hundreds of dollars on the one trip where things go wrong. A card that saves you a $180 rental-car insurance upsell twice a year has paid for itself before points enter the picture.",
+"Foreign transaction fees are the quiet leak. Spend $2,500 abroad on a card that adds a fee of about three cents per dollar and you have paid $75 for the privilege of using your own card. A travel card with no foreign transaction fee is close to non-negotiable if you leave the country.",
+"Credits need the same honesty as annual fees. A $200 travel credit is worth $200 only if it covers spending you would do anyway, in the way the issuer requires. A credit that forces you to book through one portal at higher prices may be worth half its face value.",
+"Offers, credits, and protections change, so read the issuer terms before applying and before booking. If you already hold points and want help turning them into an actual trip, that is what Trip Ideas is for. If you are still deciding which card should carry your travel, start with the free calculator."]},
+{slug:"annual-fees-worth-it",title:"Are Annual Fees Worth It",tag:"Basics",updated:"December 30, 2026",blurb:"A fee is just a price. Here is the dollar test for whether you are getting your money's worth.",body:[
+"People talk about annual fees like they are a moral failing. They are not. A fee is a price, and the only question is whether what you get back is worth more than what you paid.",
+"The test is simple. A card with a $95 fee has to put at least $95 more in your pocket each year than the free card you would otherwise use. Not $95 of total rewards. Ninety-five dollars more than the alternative.",
+"Say a fee card earns you $340 a year in rewards and a solid free card would earn $260 on the same spending. The fee card is ahead by $80, which sounds good until you subtract the $95 fee. Now it is behind by $15, and the free card wins. Most people never do that subtraction, which is exactly how fees quietly win.",
+"Credits are where the math gets slippery. A card might advertise $300 of credits, but they only count at full value if you would spend that money anyway, in the right place, before the deadline. A $50 credit you use because it exists, on something you did not need, is not $50 saved. Be honest and value credits at what they replace in your real budget.",
+"Lounge access works the same way. If you fly six times a year and would otherwise spend $28 on airport food each time, lounge visits might genuinely save you $150 or more. If you fly once a year and eat before you leave home, the lounge is a nice photo, not $150 of value.",
+"Big fees need big proof. A card charging $395 or more has to clear a high bar every single year, not just in the first year when a welcome bonus makes everything look great. Year two, with no bonus, is the year that tells the truth.",
+"Put a renewal reminder on your calendar a month before each fee posts. That gives you time to run the numbers, and if the card no longer earns its keep, ask the issuer about downgrading to a no-fee version instead of closing outright, since keeping the account open can help your credit history. Issuer policies vary, so ask before the fee lands.",
+"Fees, credits, and perks change, so check current issuer terms before applying or renewing. And if you want the fee math done across every card you hold, category by category, that is a core part of the Deep Dive."]},
+{slug:"transfer-partners-explained",title:"Transfer Partners Explained in Plain English",tag:"Travel points",updated:"December 30, 2026",blurb:"Bank points are flexible because they can move. Here is how that move actually works.",body:[
+"Some points live in one place. Airline miles can only book that airline. Hotel points can only book that hotel. Bank points are different, and that difference is the whole game.",
+"Transferable bank points sit in your bank account until you decide where they should go. When you find a flight or hotel room you want, you move points to that airline or hotel program, and then you book with that program. The partners a bank works with are its transfer partners.",
+"Why bother? Because the same points can be worth very different amounts depending on where they land. Sixty thousand points might cover $600 of travel through a bank portal. Moved to the right airline partner and used for the right flight, those same points might cover a ticket that costs $1,050 in cash. Flexibility is what creates that gap.",
+"The golden rule is order of operations. Find the bookable flight or room first, confirm the exact points price, and only then transfer. Transfers are usually one-way and cannot be undone. Moving 80,000 points to an airline before checking availability is how people end up with a big balance in a program they cannot use.",
+"A few practical details catch people off guard. Most transfers move in chunks, often 1,000 points at a time. Some are instant and some take a day or more, and award space can disappear while you wait. The name on the bank account and the loyalty account usually need to match. And occasionally a bank runs a transfer bonus, where moving points gets you extra points on the other side, which can turn a good booking into a great one.",
+"None of this requires being an expert. It requires patience and the discipline to check before you move anything. Partner lists, transfer ratios, and bonuses change over time, so confirm them in your bank account before transferring.",
+"If you are sitting on bank points and are not sure where they should go, Trip Ideas maps the transfer path for your balances and shows the booking steps. You still make the transfer and booking yourself, in your own accounts, which is exactly how it should be."]},
+{slug:"hyatt-points-vs-cash",title:"How Hyatt Points Can Beat Cash Prices",tag:"Travel points",updated:"December 30, 2026",blurb:"Hotel points are often a bad deal. Hyatt is the famous exception, and the math shows why.",body:[
+"Most hotel points are worth less than people hope. You save up a big balance, go to book, and find the room costs so many points that paying cash would have been smarter. Hyatt points have a reputation for being different, and it comes down to how rooms are priced.",
+"Here is a simple example. Say a Hyatt room costs $289 a night in cash, plus taxes that push the real bill past $320. If that same room is available for 12,000 points, your points are covering more than $320 of cost. That is a strong return, well above the cent-or-so per point you might get redeeming through a bank portal.",
+"The gap gets wider when cash prices spike. During a festival weekend, a game weekend, or a holiday, that room might jump to $460 in cash while the points price moves much less, or not at all. Those are the nights where points feel like a cheat code, because the cash price ran away and the points price stayed put.",
+"It does not always work out. On a quiet Tuesday, the same room might cost $139 in cash or 12,000 points. Paying points there means giving up value you could get elsewhere. The skill is not always using points. The skill is comparing, every time, in dollars.",
+"Taxes and fees deserve a look too. Award nights often carry little or no added tax compared with a cash booking, which quietly improves the points side of the comparison. Always compare the full cash total, not the headline nightly rate.",
+"You do not have to earn Hyatt points by staying at Hyatts. Many people earn transferable bank points on everyday spending and move them to Hyatt only when a specific room is available at a good price. That keeps your options open until the moment the math is clearly in your favor.",
+"Hyatt pricing, award availability, and transfer rules change, so check the actual room and price in your account before transferring anything, and never transfer before confirming the room can be booked. If you want help spotting which of your balances could turn into a hotel stay like this, Trip Ideas is built for exactly that."]},
+{slug:"delta-skymiles-when-they-work",title:"Delta SkyMiles: When They Work and When They Do Not",tag:"Travel points",updated:"December 30, 2026",blurb:"SkyMiles get a bad reputation and a loyal following. Both are earned, depending on the ticket.",body:[
+"Ask a room of points people about Delta SkyMiles and you will hear jokes about how many miles a flight costs. Ask Delta's regular flyers and they will tell you the miles work fine. The truth is in the ticket in front of you.",
+"Delta prices award flights dynamically, which is a plain way of saying the miles price moves with the cash price and demand. There is no fixed chart promising a route for a set number of miles. A flight that costs 18,000 miles one month might cost 34,000 the next, and both prices are simply what Delta decided that day.",
+"So judge each ticket in dollars. Say a flight costs $342 in cash, or 27,000 miles plus about $11 in taxes. Your miles are covering roughly $331 of cost, which is a respectable use. If the same flight costs $342 or 46,000 miles, pay cash and keep the miles. The program did not change. The deal did.",
+"SkyMiles tend to work best in a few situations. If you live near a Delta hub and the nonstop flight is the one you actually want, miles can cover it without contortions. Sale fares sometimes come with matching low miles prices, and booking early or on off-peak days can surface prices that make the jokes look unfair. For a family that flies Delta anyway, miles earned on everyday spending add up to a free ticket here and there, which is real money.",
+"They work worst when you compare them with the most flexible bank points on a perfect day. A transferable point that can become several different airlines' miles will usually beat a mile locked into one program. SkyMiles also tend to disappoint for premium-cabin international flights, where the miles prices can be enormous compared with partner programs.",
+"Watch the fare type, too. The cheapest miles price may be for a basic fare with tight restrictions on changes, seats, and boarding. If flexibility matters, compare the main-cabin miles price against the main-cabin cash price, apples to apples.",
+"Miles prices, sale terms, and program rules change, so check the live price in your Delta account before deciding. And if you hold a mix of miles and bank points and want to know which balance should pay for which trip, Trip Ideas lays out the options with the dollar math shown."]},
+{slug:"five-ways-people-waste-points",title:"Five Ways People Waste Points",tag:"Basics",updated:"December 30, 2026",blurb:"Most points are not lost to bad luck. They leak away in five ordinary ways.",body:[
+"Points rarely vanish in one dramatic mistake. They leak. A little here, a little there, until a balance that could have covered a $700 flight covered a $90 gift card instead. These are the five leaks I see most.",
+"One: transferring before finding anything bookable. Moving 90,000 bank points to an airline because a trip sounds nice, then discovering there are no seats on your dates, strands those points in one program. Transfers usually cannot be reversed. Find the flight or room first, every time.",
+"Two: redeeming for merchandise and gift cards at weak value. Fourteen thousand points might become a $100 gift card, or they might cover $210 of a hotel room. Same points, wildly different result. If a redemption values your points at well under a cent each, you are probably being paid in the worst currency available.",
+"Three: orphan balances. Three thousand miles in one program, 4,500 points in another, a hotel balance from a stay two years ago. Small balances feel useless, so people ignore them until they expire. Sometimes one transfer, one small purchase, or one partner booking can rescue them. At minimum, know what you have and when it expires.",
+"Four: paying annual fees for credits you never use. A $250 fee justified by $300 of credits is only smart if the credits replace spending you would do anyway. If December arrives and you are inventing purchases to use credits before they vanish, the card is not saving you money. It is assigning you homework.",
+"Five: spending extra to earn. Buying $600 of things you do not need to hit a bonus, or carrying a balance and paying $74 of interest to earn $18 of rewards, turns the whole system upside down. Rewards are a rebate on spending that already makes sense. The moment they cause the spending, they stop being a rebate.",
+"None of these require expertise to fix. They require a list of your balances, a calendar reminder before fees and expirations, and the habit of pricing every redemption in dollars before you commit.",
+"Start by running your everyday spending through the free calculator, so new points land in the right place. If the balances are already piling up and you want a plan for using them well, Trip Ideas turns them into actual trips, and the Deep Dive fixes the earning side so the leaks stop."]}
 ];
 
 var LEGAL = {
@@ -776,11 +866,34 @@ function guideCard(g){
     '</p><p class="meta">Updated '+esc(g.updated)+'</p>'+
     '<button type="button" class="btn btn-ghost btn-block" data-guide="'+g.slug+'" aria-label="Read guide: '+esc(g.title)+'">Read guide</button></article>';
 }
+var GUIDE_CATS={"what-are-rewards":"Basics","cash-back-or-travel":"Basics","intro-offers":"Basics",
+"chase-524":"Basics","annual-fees-worth-it":"Basics","five-ways-people-waste-points":"Basics",
+"best-card-by-category":"Best by Category","best-card-gas-fuel":"Best by Category",
+"best-card-groceries":"Best by Category","best-card-dining":"Best by Category",
+"best-card-travel-spending":"Best by Category","best-card-business-advertising":"Business",
+"google-flights":"Travel Points","transfer-partners-explained":"Travel Points",
+"hyatt-points-vs-cash":"Travel Points","delta-skymiles-when-they-work":"Travel Points"};
+GUIDES.forEach(function(g){g.cat=GUIDE_CATS[g.slug]||"Basics"});
 $("#home-guides").innerHTML=GUIDES.slice(0,3).map(guideCard).join("");
-$("#blog-grid").innerHTML=GUIDES.map(guideCard).join("");
+function renderBlog(filter){
+  var list=filter==="All"?GUIDES:GUIDES.filter(function(g){return g.cat===filter});
+  $("#blog-grid").innerHTML=list.map(guideCard).join("");
+  $("#blog-count").textContent="Showing "+list.length+" of "+GUIDES.length+" guides"+
+    (filter==="All"?"":' in '+filter)+".";
+  $$("#blog-filters [data-filter]").forEach(function(btn){
+    btn.setAttribute("aria-pressed",String(btn.getAttribute("data-filter")===filter));
+  });
+}
+$$("#blog-filters [data-filter]").forEach(function(btn){
+  btn.addEventListener("click",function(){renderBlog(btn.getAttribute("data-filter"))});
+});
+renderBlog("All");
 function openGuide(slug){
   var g=null; GUIDES.forEach(function(x){if(x.slug===slug)g=x});
   if(!g)return;
+  var related=GUIDES.filter(function(x){return x.slug!==g.slug})
+    .sort(function(a,b){return (b.cat===g.cat)-(a.cat===g.cat)})
+    .slice(0,3);
   $("#blog-index").classList.add("hidden");
   var art=$("#blog-article");
   art.classList.remove("hidden");
@@ -795,8 +908,13 @@ function openGuide(slug){
     '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">'+
     '<a class="btn btn-primary" href="#calculator">Free calculator</a>'+
     '<a class="btn btn-ghost" href="#deep-dive">Deep Dive — $200</a>'+
-    '<a class="btn btn-ghost" href="#trip-ideas">Trip Ideas</a></div></div></article>';
+    '<a class="btn btn-ghost" href="#trip-ideas">Trip Ideas</a></div></div>'+
+    '<h3 style="margin:1.8rem 0 .8rem;font-size:1.3rem">Related guides</h3>'+
+    '<div class="grid grid-3">'+related.map(guideCard).join("")+"</div>"+
+    '<p style="margin-top:1rem"><button type="button" class="backlink" id="guide-back-2">← Back to all guides</button></p>'+
+    "</article>";
   $("#guide-back").addEventListener("click",closeGuide);
+  $("#guide-back-2").addEventListener("click",closeGuide);
   document.getElementById("blog").scrollIntoView();
 }
 function closeGuide(){
