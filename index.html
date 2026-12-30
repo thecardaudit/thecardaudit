@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <meta name="description" content="The Card Audit: a free calculator that finds the one credit card earning you the most, plain-English rewards guides, a $200 Deep Dive setup, and Trip Ideas from your points." />
 <link rel="icon" href="data:," />
 <title>The Card Audit — Earn more points. Use them for trips.</title>
@@ -17,14 +17,6 @@
   --on-accent:#ffffff; --amber-bg:#fdf3d7; --amber-border:#e3c86b; --amber-text:#6b5410;
   --danger:#b3261e; --radius:14px; --header-bg:rgba(244,246,248,.94);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0b141f; --surface:#12202f; --surface-alt:#182a3d; --text:#e8eff6; --dim:#a7b8c9;
-    --border:#26405a; --navy:#0a1f36; --navy-2:#10304f; --accent:#1fae85; --accent-strong:#4fd3ab;
-    --on-accent:#06231a; --amber-bg:#3a3010; --amber-border:#8a7326; --amber-text:#f0d98a;
-    --danger:#ff9d94; --header-bg:rgba(11,20,31,.94);
-  }
-}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
@@ -36,11 +28,7 @@ a{color:var(--accent-strong)}
 button,input,select,textarea{font:inherit;color:inherit}
 button,[role="button"],select,summary{min-height:2.25rem}
 .wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
-section{scroll-margin-top:6.5rem}
-#calc-result,#trip-preview,#blog-article{scroll-margin-top:6.5rem}
-@media(max-width:720px){
-  section,#calc-result,#trip-preview,#blog-article{scroll-margin-top:13.5rem}
-}
+#calc-result,#trip-preview{scroll-margin-top:8rem}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 
 /* header */
@@ -49,10 +37,23 @@ header.site{position:sticky;top:0;z-index:40;background:var(--header-bg);backdro
 .header-in{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.55rem 1rem;max-width:68rem;margin:0 auto}
 .wordmark{font-weight:900;font-size:1.15rem;color:var(--text);text-decoration:none;white-space:nowrap}
 .wordmark span{color:var(--accent-strong)}
-nav.main{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
-nav.main a{color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;
-  padding:.55rem .6rem;border-radius:8px;min-height:2.25rem;display:inline-flex;align-items:center}
+nav.main{display:flex;gap:.15rem;flex-wrap:nowrap;overflow-x:auto;margin-left:auto;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+nav.main::-webkit-scrollbar{display:none}
+nav.main a{color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap;flex:none;
+  padding:.55rem .65rem;border-radius:999px;min-height:2.5rem;display:inline-flex;align-items:center}
 nav.main a:hover{background:var(--surface-alt)}
+nav.main a[aria-current="page"]{background:var(--navy-2);color:#fff}
+.page[hidden]{display:none!important}
+section.page>h2.section,section.page>#blog-index>h2.section{margin-top:1.9rem}
+.page h2[tabindex="-1"]:focus,.hero h1[tabindex="-1"]:focus{outline:none}
+@media(max-width:820px){
+  .header-in{flex-direction:column;align-items:stretch;gap:.35rem;padding:.55rem 1rem .5rem}
+  nav.main{margin-left:0;flex-wrap:wrap;overflow-x:visible;gap:.3rem}
+  nav.main a{padding:.45rem .6rem;font-size:.88rem;background:var(--surface-alt)}
+  nav.main a[aria-current="page"]{background:var(--navy-2);color:#fff}
+  .hero-in{padding:2.2rem 1rem 2rem}
+}
 .prelaunch{background:var(--amber-bg);color:var(--amber-text);border-bottom:1px solid var(--amber-border);
   font-size:.85rem;padding:.5rem 1rem;text-align:center}
 .ref-note{font-size:.82rem;color:var(--dim);text-align:center;padding:.35rem 1rem 0}
@@ -94,6 +95,8 @@ h2.section{font-size:1.7rem;font-weight:850;margin:2.8rem 0 .4rem}
 .grid{display:grid;gap:.9rem}
 .grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
 .grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.grid-explore{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.grid-explore{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem}
 .card h3{margin:.25rem 0 .4rem;font-size:1.12rem;font-weight:800;line-height:1.3}
 .card p{color:var(--dim);line-height:1.55;margin:.3rem 0}
@@ -173,20 +176,183 @@ footer .legal button{background:none;border:none;color:var(--dim);text-decoratio
 .switch[disabled]{opacity:.55;cursor:not-allowed}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Bright blue visual redesign ===== */
+:root{
+  --bg:#f4f9fe; --surface:#ffffff; --surface-alt:#e6f2fc; --text:#102a43; --dim:#405f7a;
+  --border:#c9e0f2; --navy:#0b3d6e; --navy-2:#0369a1; --accent:#0284c7; --accent-strong:#075985;
+  --on-accent:#ffffff; --amber-bg:#fef6dd; --amber-border:#f2d98c; --amber-text:#7a5a08;
+  --danger:#b3261e; --radius:18px; --header-bg:rgba(255,255,255,.95);
+  --sky:#38bdf8; --sky-soft:#e0f2fe; --gold:#f59e0b; --gold-dark:#9a6206; --coral:#fb7185;
+  --shadow:0 10px 30px rgba(3,105,161,.10);
+}
+body{background:linear-gradient(180deg,#eaf5fe 0,#f7fbff 340px,var(--bg) 700px)}
+header.site{box-shadow:0 4px 18px rgba(3,105,161,.07)}
+.wordmark{color:var(--navy)} .wordmark span{color:var(--accent)}
+nav.main a{color:var(--navy)}
+nav.main a:hover{background:var(--sky-soft)}
+nav.main a[aria-current="page"]{background:linear-gradient(135deg,var(--accent),var(--navy-2));color:#fff;box-shadow:0 6px 14px rgba(2,132,199,.35)}
+.prelaunch{background:var(--amber-bg)}
+h2.section{color:var(--navy);font-size:1.85rem}
+.tag{color:var(--gold-dark)}
+.card{border-color:var(--border);box-shadow:var(--shadow);border-radius:var(--radius)}
+.btn{border-radius:999px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--navy-2));color:#fff;box-shadow:0 8px 18px rgba(2,132,199,.30)}
+.btn-primary:hover{background:linear-gradient(135deg,var(--navy-2),var(--navy));color:#fff}
+.btn-ghost{background:#fff;border-color:#a9cfee;color:var(--navy-2)}
+.btn-ghost:hover{background:var(--sky-soft)}
+.disclosure{background:var(--sky-soft);border-color:#b6dcf7;border-radius:14px}
+.price{color:var(--navy);font-size:1.9rem}
+footer.site{background:linear-gradient(180deg,transparent,#e3f1fd);border-top:none;border-radius:26px 26px 0 0;padding-left:1rem;padding-right:1rem}
+
+/* hero */
+.hero{background:
+  radial-gradient(560px 300px at 88% -10%,rgba(251,191,36,.45),transparent 60%),
+  radial-gradient(700px 420px at -10% 110%,rgba(56,189,248,.55),transparent 60%),
+  linear-gradient(135deg,#e0f2fe 0,#bae6fd 45%,#7dd3fc 100%);
+  color:var(--navy);border-radius:0 0 30px 30px;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;text-align:left;padding:3.2rem 1rem 3rem}
+.hero h1{margin:0;color:var(--navy)}
+.hero p.lede{margin:1rem 0 0;color:#24506f}
+.hero .cta-row{justify-content:flex-start}
+.hero .fine{color:#33617f}
+.btn-light{background:#fff;border-color:#fff;color:var(--navy-2);box-shadow:var(--shadow)}
+.btn-light:hover{background:#f0f9ff}
+.hero-visual{position:relative;min-height:300px}
+.mock-card{position:absolute;inset:0 auto auto 4%;width:min(88%,360px);aspect-ratio:1.58;border-radius:20px;
+  background:linear-gradient(135deg,#075985,#0284c7 55%,#38bdf8);color:#fff;padding:1.1rem 1.2rem;
+  box-shadow:0 24px 44px rgba(7,89,133,.35);transform:rotate(-4deg)}
+.mock-card-top{display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.mock-chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#fde68a,#f59e0b)}
+.mock-dots{margin-top:2.2rem;letter-spacing:.18em;font-weight:700}
+.mock-cats{display:flex;gap:.4rem;margin-top:1rem;flex-wrap:wrap}
+.mock-cats span{background:rgba(255,255,255,.22);border-radius:999px;padding:.25rem .65rem;font-size:.8rem;font-weight:700}
+.mock-route{position:absolute;right:0;bottom:8%;width:min(78%,300px);background:#fff;border-radius:18px;
+  padding:.7rem .9rem .5rem;box-shadow:0 18px 36px rgba(3,105,161,.22);transform:rotate(2deg)}
+.mock-route svg{width:100%;height:auto;display:block}
+.mock-route-labels{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;color:var(--navy)}
+.mock-badge{position:absolute;left:0;bottom:0;background:#fff;border-radius:14px;padding:.65rem .9rem;
+  box-shadow:0 14px 28px rgba(3,105,161,.20);display:grid}
+.mock-badge strong{color:var(--navy)} .mock-badge span{color:var(--dim);font-size:.82rem}
+.mock-badge strong::before{content:"✓ ";color:#059669}
+@media(max-width:820px){
+  .hero-in{grid-template-columns:1fr;text-align:center;padding:2.3rem 1rem 2.4rem}
+  .hero h1{margin:0 auto}.hero p.lede{margin:1rem auto 0}.hero .cta-row{justify-content:center}
+  .hero-visual{min-height:270px;max-width:380px;margin:0 auto;width:100%}
+  nav.main a{background:var(--sky-soft)}
+  nav.main a[aria-current="page"]{background:linear-gradient(135deg,var(--accent),var(--navy-2));color:#fff}
+}
+
+/* home explore */
+.grid-explore .card{position:relative;overflow:hidden;padding-top:1.3rem}
+.grid-explore .card::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,var(--sky),var(--accent))}
+.grid-explore .card:nth-child(2)::before{background:linear-gradient(90deg,#fbbf24,var(--gold))}
+.grid-explore .card:nth-child(3)::before{background:linear-gradient(90deg,#0ea5e9,var(--navy))}
+.grid-explore .card:nth-child(4)::before{background:linear-gradient(90deg,#fda4af,var(--coral))}
+.explore-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--sky-soft);color:var(--navy-2);margin-bottom:.6rem}
+.explore-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grid-explore .card:nth-child(2) .explore-icon{background:#fef3c7;color:#92400e}
+.grid-explore .card:nth-child(4) .explore-icon{background:#ffe4e6;color:#be123c}
+
+/* page banners: a different scene + palette per page */
+.page-banner{border-radius:22px;min-height:118px;display:flex;align-items:center;justify-content:center;
+  margin-top:1.4rem;padding:.6rem 1rem;overflow:hidden;box-shadow:var(--shadow)}
+.page-banner svg{width:min(100%,430px);height:auto;display:block}
+.banner-calc{background:linear-gradient(120deg,#e0f2fe,#bae6fd 55%,#fef3c7)}
+.banner-cards{background:linear-gradient(120deg,#075985,#0284c7 60%,#38bdf8)}
+.banner-trip{background:linear-gradient(120deg,#38bdf8,#0284c7 45%,#fb923c 130%)}
+.banner-deep{background:linear-gradient(120deg,#0b3d6e,#075985 55%,#b45309 140%)}
+.banner-blog{background:linear-gradient(120deg,#fef3c7,#fde68a 40%,#bae6fd)}
+.banner-about{background:linear-gradient(120deg,#e0f2fe,#a5f3fc 60%,#d1fae5)}
+section.page>h2.section,section.page>#blog-index>h2.section{margin-top:1.5rem}
+
+/* calculator: tool/dashboard */
+#calculator fieldset{background:#fff;box-shadow:var(--shadow);border-radius:var(--radius)}
+#calculator fieldset:first-of-type{background:linear-gradient(120deg,#e0f2fe,#f0f9ff)}
+#calculator legend{color:var(--navy);font-size:1.05rem}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{border-color:#a9cfee;border-radius:12px;background:#fbfdff}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(56,189,248,.45);border-color:var(--accent)}
+.toggle{background:#fff;border-color:#a9cfee;color:var(--navy)}
+.toggle[aria-checked="true"]{background:linear-gradient(135deg,var(--accent),var(--navy-2));border-color:transparent;color:#fff}
+.chip{background:#fff;border-color:#a9cfee;color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#451a03}
+.result{background:linear-gradient(150deg,#ffffff,#e0f2fe 70%,#fef3c7);border:2px solid var(--sky);border-radius:22px;box-shadow:0 18px 38px rgba(3,105,161,.16)}
+.result .value{color:var(--navy-2)}
+
+/* best cards tiles */
+.card-tile{overflow:hidden;padding-top:0}
+.card-art{margin:0 -1.1rem 1rem;padding:1rem 1.1rem;min-height:104px;color:#fff;display:flex;flex-direction:column;gap:.45rem;
+  background:linear-gradient(135deg,#0284c7,#38bdf8)}
+.card-art-chip{width:36px;height:26px;border-radius:6px;background:linear-gradient(135deg,#fde68a,#f59e0b)}
+.card-art-cat{font-weight:900;text-transform:capitalize;font-size:1.05rem}
+.card-art-dots{letter-spacing:.2em;opacity:.9;font-size:.85rem}
+.art-groceries{background:linear-gradient(135deg,#059669,#34d399)}
+.art-dining{background:linear-gradient(135deg,#e11d48,#fb7185)}
+.art-gas{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.art-travel{background:linear-gradient(135deg,#0369a1,#38bdf8)}
+.art-streaming{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.art-online{background:linear-gradient(135deg,#0891b2,#22d3ee)}
+.art-other{background:linear-gradient(135deg,#0b3d6e,#0284c7)}
+
+/* trip ideas: destination/pricing cards */
+.trip-pricing .card{position:relative;overflow:hidden;text-align:left}
+.trip-pricing .card::before{content:"";display:block;height:74px;margin:-1.1rem -1.1rem 1rem;
+  background:radial-gradient(90px 46px at 82% 18%,#fde68a 0 42%,transparent 43%),linear-gradient(135deg,#7dd3fc,#0284c7)}
+.trip-pricing .card:nth-child(2)::before{background:radial-gradient(90px 46px at 82% 18%,#fff7ed 0 42%,transparent 43%),linear-gradient(135deg,#fb923c,#f43f5e)}
+.trip-pricing .card:nth-child(3)::before{background:radial-gradient(90px 46px at 82% 18%,#fde68a 0 42%,transparent 43%),linear-gradient(135deg,#0b3d6e,#0891b2)}
+#trip-ideas fieldset{background:#fff;box-shadow:var(--shadow)}
+#trip-preview .card{border-top:7px solid var(--sky)}
+#trip-preview .card:nth-child(2){border-top-color:var(--gold)}
+#trip-preview .card:nth-child(3){border-top-color:var(--coral)}
+
+/* deep dive: premium service */
+.deep-grid .card:first-child{background:linear-gradient(160deg,#ffffff,#e0f2fe);border-color:#7dd3fc}
+.deep-grid .card:last-child{background:linear-gradient(160deg,#0b3d6e,#075985);color:#e0f2fe}
+.deep-grid .card:last-child h3{color:#fff}
+.deep-grid .card:last-child p,.deep-grid .card:last-child ol.tight{color:#cbe7fa}
+.deep-grid ul.tight{list-style:none;padding-left:0}
+.deep-grid ul.tight li{padding-left:1.7rem;position:relative}
+.deep-grid ul.tight li::before{content:"✓";position:absolute;left:0;color:#059669;font-weight:900}
+#deep-dive fieldset{background:#fff;box-shadow:var(--shadow);border-color:#f2d98c}
+
+/* blog: editorial magazine */
+.guide-card{overflow:hidden;padding-top:0;display:flex;flex-direction:column}
+.guide-art{margin:0 -1.1rem 1rem;min-height:86px;padding:.9rem 1.1rem;display:flex;align-items:flex-end;
+  background:radial-gradient(120px 70px at 88% 0%,rgba(251,191,36,.75),transparent 60%),linear-gradient(135deg,#0284c7,#7dd3fc)}
+.guide-art span{background:#fff;color:var(--navy);font-weight:900;font-size:.8rem;border-radius:999px;padding:.3rem .7rem}
+#blog-grid .guide-card:nth-child(3n+2) .guide-art{background:radial-gradient(120px 70px at 88% 0%,rgba(255,255,255,.8),transparent 60%),linear-gradient(135deg,#f59e0b,#fbbf24)}
+#blog-grid .guide-card:nth-child(3n) .guide-art{background:radial-gradient(120px 70px at 88% 0%,rgba(253,230,138,.8),transparent 60%),linear-gradient(135deg,#0f766e,#2dd4bf)}
+#blog-grid .guide-card:first-child{grid-column:span 2}
+#blog-grid .guide-card:first-child .guide-art{min-height:130px}
+#blog-grid .guide-card:first-child h3{font-size:1.55rem}
+@media(max-width:640px){#blog-grid .guide-card:first-child{grid-column:span 1}}
+.guide-card .btn{margin-top:auto}
+#blog-filters .chip[aria-pressed="true"]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+
+/* article + about */
+article.guide .body p:first-of-type::first-letter{font-size:3.1em;float:left;line-height:.85;padding:.05em .12em 0 0;color:var(--accent);font-weight:700}
+.about-panel{max-width:48rem;line-height:1.65;background:#fff;border:1px solid var(--border);
+  border-radius:22px;box-shadow:var(--shadow);padding:1.4rem 1.5rem}
+.about-panel h3{color:var(--navy);border-bottom:3px solid var(--sky-soft);padding-bottom:.35rem}
+.pending-note{border-radius:14px}
+.modal{border-radius:22px 22px 0 0}
+@media(min-width:640px){.modal{border-radius:22px}}
+
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="header-in">
-    <a class="wordmark" href="#top">The Card <span>Audit</span></a>
+    <a class="wordmark" href="#/" data-route="home">The Card <span>Audit</span></a>
     <nav class="main" aria-label="Main">
-      <a href="#calculator">Calculator</a>
-      <a href="#best-cards">Best Cards</a>
-      <a href="#trip-ideas">Trip Ideas</a>
-      <a href="#deep-dive">Deep Dive</a>
-      <a href="#blog">Blog</a>
-      <a href="#about">About/Disclosure</a>
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/calculator" data-route="calculator">Calculator</a>
+      <a href="#/best-cards" data-route="best-cards">Best Cards</a>
+      <a href="#/trip-ideas" data-route="trip-ideas">Trip Ideas</a>
+      <a href="#/deep-dive" data-route="deep-dive">Deep Dive</a>
+      <a href="#/blog" data-route="blog">Blog</a>
+      <a href="#/about" data-route="about">About/Disclosure</a>
     </nav>
   </div>
   <div class="prelaunch" role="note">Card affiliate links are pending program approval. Legal pages are drafts pending attorney review.</div>
@@ -194,45 +360,61 @@ footer .legal button{background:none;border:none;color:var(--dim);text-decoratio
 </header>
 <div id="paid-banner" class="paid-banner hidden" role="status"></div>
 
-<div class="hero" id="top">
+<div class="hero page" id="top" data-page="home">
   <div class="hero-in">
-    <h1>Earn more points. Use them for trips.</h1>
-    <p class="lede">A free calculator that finds the one card earning you the most, plain-English guides, and add-on help for the full setup — or a trip built from points you already have.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#calculator">Try the free calculator</a>
-      <a class="btn btn-light" href="#blog">Read the guides</a>
+    <div class="hero-copy">
+      <h1 id="home-heading" tabindex="-1">Earn more points. Use them for trips.</h1>
+      <p class="lede">A free calculator that finds the one card earning you the most, plain-English guides, and add-on help for the full setup — or a trip built from points you already have.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#/calculator">Try the free calculator</a>
+        <a class="btn btn-light" href="#/blog">Read the guides</a>
+      </div>
+      <p class="fine">No login · No credit pull · About a minute · Category totals only</p>
     </div>
-    <p class="fine">No login · No credit pull · About a minute · Category totals only</p>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-card">
+        <div class="mock-card-top"><span>The Card Audit</span><span class="mock-chip"></span></div>
+        <div class="mock-dots">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div>
+        <div class="mock-cats"><span>Groceries</span><span>Gas</span><span>Travel</span></div>
+      </div>
+      <div class="mock-route">
+        <svg viewBox="0 0 260 90" role="presentation"><path d="M14 72 C 80 10, 170 10, 238 44" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="14" cy="72" r="7" fill="#f59e0b"/><path d="M238 30 l14 16 l-20 2 l6 -8 z" fill="#0369a1"/><circle cx="238" cy="48" r="6" fill="#fb7185"/></svg>
+        <div class="mock-route-labels"><span>Home</span><span>Your trip</span></div>
+      </div>
+      <div class="mock-badge"><strong>Best card found</strong><span>Matched to your spending</span></div>
+    </div>
   </div>
 </div>
 
 <main class="wrap">
+  <div class="page" data-page="home">
   <div style="margin-top:1.2rem" id="home-disclosure"></div>
 
-  <h2 class="section">Latest &amp; popular guides</h2>
-  <p class="section-sub">Plain-English evergreen guides. We update them when offers and rules change instead of reposting the same article.</p>
-  <div class="grid grid-3" id="home-guides"></div>
-  <p style="margin-top:.8rem"><a href="#blog" style="font-weight:700">All guides →</a></p>
-
-  <h2 class="section">Services</h2>
-  <div class="grid grid-3">
+  <h2 class="section">Explore</h2>
+  <div class="grid grid-explore">
     <div class="card">
-      <p class="tag">Free</p>
+      <div class="explore-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3" rx="1" fill="currentColor" stroke="none"/><circle cx="9" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="17" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="1.3" fill="currentColor" stroke="none"/></svg></div><p class="tag">Free</p>
       <h3>Best-card calculator</h3>
       <p>Enter monthly category spending, get the single best card and an estimated yearly value.</p>
-      <a class="btn btn-primary btn-block" href="#calculator">Use the calculator</a>
+      <a class="btn btn-primary btn-block" href="#/calculator">Use the calculator</a>
     </div>
     <div class="card">
-      <p class="tag">$200 one time</p>
+      <div class="explore-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="11" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1"/><path d="M3 11h15"/></svg></div><p class="tag">By category</p>
+      <h3>Best Cards</h3>
+      <p>Card picks by spending category — groceries, dining, gas, travel, and more — with pros, cons, and the catches.</p>
+      <a class="btn btn-ghost btn-block" href="#/best-cards">See Best Cards</a>
+    </div>
+    <div class="card">
+      <div class="explore-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9.5 12 2 2 3.5-4"/><path d="M9.5 18h5"/></svg></div><p class="tag">$200 one time</p>
       <h3>Deep Dive setup</h3>
       <p>The full credit-card setup: multi-card stack, category routing, intro-offer order and timing, annual fees, employee cards, caps, credits, and a checklist.</p>
-      <a class="btn btn-ghost btn-block" href="#deep-dive">See the Deep Dive</a>
+      <a class="btn btn-ghost btn-block" href="#/deep-dive">See the Deep Dive</a>
     </div>
     <div class="card">
-      <p class="tag">$79 add-on · $99 standalone · $249 bundle</p>
+      <div class="explore-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-6 18-3.5-7.5z"/><path d="M11.5 13.5 21 3"/></svg></div><p class="tag">$79 add-on · $99 standalone · $249 bundle</p>
       <h3>Trip Ideas</h3>
       <p>Three trip ideas from your points balances, with transfer paths and booking steps you follow yourself.</p>
-      <a class="btn btn-ghost btn-block" href="#trip-ideas">See Trip Ideas</a>
+      <a class="btn btn-ghost btn-block" href="#/trip-ideas">See Trip Ideas</a>
     </div>
   </div>
 
@@ -244,12 +426,20 @@ footer .legal button{background:none;border:none;color:var(--dim);text-decoratio
       <li>We never transfer your points or book inside your accounts. You stay in control.</li>
       <li>Offers change; every card page carries a last-updated label and placeholders are marked as placeholders.</li>
     </ul>
-    <a href="#about" style="font-weight:700">About, disclosure &amp; methodology →</a>
+    <a href="#/about" style="font-weight:700">About, disclosure &amp; methodology →</a>
   </div>
 
-  <!-- ============ CALCULATOR ============ -->
-  <section id="calculator" aria-labelledby="calc-heading">
-    <h2 class="section" id="calc-heading">Which single card earns you the most?</h2>
+  <h2 class="section">Featured guides</h2>
+  <p class="section-sub">Plain-English evergreen guides. We update them when offers and rules change instead of reposting the same article.</p>
+  <div class="grid grid-3" id="home-guides"></div>
+  <p style="margin-top:.8rem"><a href="#/blog" style="font-weight:700">All guides →</a></p>
+
+  </div><!-- /home page -->
+
+  <!-- ============ CALCULATOR PAGE ============ -->
+  <section class="page" data-page="calculator" hidden id="calculator" aria-labelledby="calc-heading">
+    <div class="page-banner banner-calc" aria-hidden="true"><svg viewBox="0 0 320 110"><rect x="18" y="22" width="150" height="72" rx="12" fill="#ffffff" opacity=".92"/><rect x="34" y="38" width="72" height="10" rx="5" fill="#bae6fd"/><rect x="34" y="56" width="104" height="10" rx="5" fill="#e0f2fe"/><rect x="34" y="74" width="52" height="10" rx="5" fill="#fde68a"/><rect x="196" y="58" width="22" height="36" rx="5" fill="#38bdf8"/><rect x="228" y="42" width="22" height="52" rx="5" fill="#0284c7"/><rect x="260" y="26" width="22" height="68" rx="5" fill="#f59e0b"/></svg></div>
+        <h2 class="section" id="calc-heading" tabindex="-1">Which single card earns you the most?</h2>
     <p class="section-sub">Rough monthly category totals are plenty. <strong>How the ranking works:</strong> commission-blind. Your category spending, cash-back vs. travel preference, and perks you value score the cards — what a card might pay us is never part of the score. Category totals only; no logins, no credit pull, no account numbers.</p>
     <div id="calc-disclosure"></div>
 
@@ -296,22 +486,24 @@ footer .legal button{background:none;border:none;color:var(--dim);text-decoratio
   </section>
 
   <!-- ============ BEST CARDS ============ -->
-  <section id="best-cards" aria-labelledby="best-heading">
-    <h2 class="section" id="best-heading">Best Cards by category</h2>
+  <section class="page" data-page="best-cards" hidden id="best-cards" aria-labelledby="best-heading">
+    <div class="page-banner banner-cards" aria-hidden="true"><svg viewBox="0 0 320 110"><g transform="rotate(-10 110 58)"><rect x="42" y="26" width="136" height="66" rx="12" fill="#7dd3fc"/></g><g transform="rotate(4 190 56)"><rect x="122" y="22" width="136" height="66" rx="12" fill="#0369a1"/><rect x="140" y="40" width="30" height="20" rx="4" fill="#fbbf24"/><circle cx="228" cy="72" r="11" fill="#ffffff" opacity=".85"/><circle cx="244" cy="72" r="11" fill="#fda4af" opacity=".9"/></g></svg></div>
+        <h2 class="section" id="best-heading" tabindex="-1">Best Cards by category</h2>
     <p class="section-sub">Card slots by spending category. Names, fees, and intro offers are placeholders until affiliate programs are approved — apply buttons are marked not active yet and never link to a fake issuer page.</p>
     <div id="best-disclosure"></div>
     <div class="grid grid-2" id="card-grid" style="margin-top:1rem"></div>
     <div class="card" style="margin-top:1rem;text-align:center">
       <h3>Not sure which category wins for you?</h3>
-      <a class="btn btn-primary" href="#calculator">Run the free calculator</a>
+      <a class="btn btn-primary" href="#/calculator">Run the free calculator</a>
     </div>
   </section>
 
   <!-- ============ TRIP IDEAS ============ -->
-  <section id="trip-ideas" aria-labelledby="trip-heading">
-    <h2 class="section" id="trip-heading">Trip Ideas</h2>
+  <section class="page" data-page="trip-ideas" hidden id="trip-ideas" aria-labelledby="trip-heading">
+    <div class="page-banner banner-trip" aria-hidden="true"><svg viewBox="0 0 320 110"><path d="M22 88 C 100 18, 205 16, 288 52" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="22" cy="88" r="9" fill="#f59e0b"/><path d="M282 34 l22 24 l-30 3 l9-12 z" fill="#ffffff"/><circle cx="288" cy="58" r="8" fill="#fb7185"/><circle cx="70" cy="34" r="16" fill="#ffffff" opacity=".35"/><circle cx="238" cy="88" r="20" fill="#ffffff" opacity=".25"/></svg></div>
+        <h2 class="section" id="trip-heading" tabindex="-1">Trip Ideas</h2>
     <p class="section-sub">You bring the points balances; we bring three trip ideas — Best Value, Easiest to Book, and Dream Trip — each with points needed, estimated cash taxes/fees, the transfer path, and step-by-step booking instructions. Award availability changes constantly and point transfers are usually irreversible, so we never book inside your accounts — you book it yourself with our instructions.</p>
-    <div class="grid grid-3">
+    <div class="grid grid-3 trip-pricing">
       <div class="card"><p class="tag">Add-on</p><p class="price">$79</p><p>Added to a Deep Dive. Three trip ideas from your balances.</p><a class="btn btn-ghost btn-block" href="https://buy.stripe.com/6oU3coe8c1kwg3u8YSg3604" target="_blank" rel="noopener noreferrer">Checkout — Trip Ideas add-on $79</a></div>
       <div class="card"><p class="tag">Standalone</p><p class="price">$99</p><p>Trip Ideas on its own, no Deep Dive required.</p><a class="btn btn-primary btn-block" href="https://buy.stripe.com/4gM28k7JOgfq2cE1wqg3603" target="_blank" rel="noopener noreferrer">Checkout — Trip Ideas $99</a></div>
       <div class="card"><p class="tag">Bundle</p><p class="price">$249</p><p>Deep Dive setup plus Trip Ideas together.</p><a class="btn btn-ghost btn-block" href="https://buy.stripe.com/bJe7sE8NS0gs4kMa2Wg3605" target="_blank" rel="noopener noreferrer">Checkout — Bundle $249</a></div>
@@ -363,10 +555,11 @@ footer .legal button{background:none;border:none;color:var(--dim);text-decoratio
   </section>
 
   <!-- ============ DEEP DIVE ============ -->
-  <section id="deep-dive" aria-labelledby="deep-heading">
-    <h2 class="section" id="deep-heading">Deep Dive setup — $200</h2>
+  <section class="page" data-page="deep-dive" hidden id="deep-dive" aria-labelledby="deep-heading">
+    <div class="page-banner banner-deep" aria-hidden="true"><svg viewBox="0 0 320 110"><rect x="112" y="12" width="96" height="88" rx="12" fill="#ffffff"/><rect x="142" y="4" width="36" height="16" rx="7" fill="#f59e0b"/><path d="m130 42 7 7 13-14" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/><rect x="158" y="38" width="34" height="8" rx="4" fill="#bae6fd"/><path d="m130 68 7 7 13-14" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/><rect x="158" y="64" width="34" height="8" rx="4" fill="#bae6fd"/><circle cx="238" cy="74" r="24" fill="#f59e0b"/><path d="m227 74 8 8 15-16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></svg></div>
+        <h2 class="section" id="deep-heading" tabindex="-1">Deep Dive setup — $200</h2>
     <p class="section-sub">The free calculator picks your single best card. The Deep Dive builds the whole system around your actual spending — for households and business owners who want every category covered. One-time $200. There is no earnings guarantee: we show the math and the plan, and the results depend on your spending, approvals, and issuer terms.</p>
-    <div class="grid grid-2">
+    <div class="grid grid-2 deep-grid">
       <div class="card">
         <h3>What's included</h3>
         <ul class="tight">
@@ -413,9 +606,10 @@ footer .legal button{background:none;border:none;color:var(--dim);text-decoratio
   </section>
 
   <!-- ============ BLOG ============ -->
-  <section id="blog" aria-labelledby="blog-heading">
+  <section class="page" data-page="blog" hidden id="blog" aria-labelledby="blog-heading">
     <div id="blog-index">
-      <h2 class="section" id="blog-heading">Blog &amp; guides</h2>
+      <div class="page-banner banner-blog" aria-hidden="true"><svg viewBox="0 0 320 110"><g transform="rotate(-7 105 58)"><rect x="48" y="18" width="104" height="78" rx="8" fill="#ffffff"/><rect x="64" y="34" width="72" height="10" rx="5" fill="#0284c7"/><rect x="64" y="52" width="56" height="8" rx="4" fill="#bae6fd"/><rect x="64" y="66" width="64" height="8" rx="4" fill="#e0f2fe"/></g><g transform="rotate(6 215 58)"><rect x="162" y="18" width="104" height="78" rx="8" fill="#f59e0b"/><rect x="178" y="34" width="72" height="10" rx="5" fill="#ffffff"/><rect x="178" y="52" width="56" height="8" rx="4" fill="#fde68a"/><rect x="178" y="66" width="64" height="8" rx="4" fill="#fef3c7"/></g></svg></div>
+      <h2 class="section" id="blog-heading" tabindex="-1">Blog &amp; guides</h2>
       <p class="section-sub">Plain-English evergreen guides, in dollars instead of marketing fog.</p>
       <div class="chips" id="blog-filters" role="group" aria-label="Filter guides by category" style="margin-bottom:.6rem">
         <button type="button" class="chip" aria-pressed="true" data-filter="All">All</button>
@@ -431,9 +625,10 @@ footer .legal button{background:none;border:none;color:var(--dim);text-decoratio
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section id="about" aria-labelledby="about-heading">
-    <h2 class="section" id="about-heading">About &amp; Disclosure</h2>
-    <div style="max-width:46rem;line-height:1.65">
+  <section class="page" data-page="about" hidden id="about" aria-labelledby="about-heading">
+    <div class="page-banner banner-about" aria-hidden="true"><svg viewBox="0 0 320 110"><path d="M160 10 214 28v30c0 30-22 44-54 56C128 102 106 88 106 58V28z" fill="#ffffff" opacity=".95"/><path d="m136 58 17 17 32-36" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="36" r="14" fill="#fde68a"/><circle cx="252" cy="80" r="18" fill="#bae6fd"/></svg></div>
+        <h2 class="section" id="about-heading" tabindex="-1">About &amp; Disclosure</h2>
+    <div class="about-panel">
       <h3>What The Card Audit does</h3>
       <p style="color:var(--dim)">The Card Audit helps people and business owners earn more from spending they already do, and use the points for trips. It starts with a free calculator that recommends a single best card, adds plain-English guides, and offers two paid add-ons: the $200 Deep Dive full setup and Trip Ideas planning help.</p>
       <p style="color:var(--dim)">Contact: <a href="mailto:thecardaudit@gmail.com" style="font-weight:700">thecardaudit@gmail.com</a></p>
@@ -771,7 +966,7 @@ function applyConsent(c){
     var banner=$("#paid-banner");
     banner.innerHTML='<div class="paid-banner-in"><strong>Thank you — your '+esc(paidLabels[paid])+' payment is in.</strong> '+
       'Next step: email your intake details to <a href="mailto:thecardaudit@gmail.com">thecardaudit@gmail.com</a> '+
-      '(category spending totals or points balances, goals, dates, and anything from the intake form above that applies). '+
+      '(category spending totals or points balances, goals, dates, and anything from the intake form on the relevant page that applies). '+
       'Please do not send logins, passwords, or account numbers — category totals and balances only.</div>';
     banner.classList.remove("hidden");
   }
@@ -862,9 +1057,9 @@ renderCookieBanner();
 
 /* ================= guides / blog ================= */
 function guideCard(g){
-  return '<article class="card"><p class="tag">'+esc(g.tag)+'</p><h3>'+esc(g.title)+"</h3><p>"+esc(g.blurb)+
+  return '<article class="card guide-card"><div class="guide-art" aria-hidden="true"><span>'+esc(g.cat||g.tag)+'</span></div><p class="tag">'+esc(g.tag)+'</p><h3>'+esc(g.title)+"</h3><p>"+esc(g.blurb)+
     '</p><p class="meta">Updated '+esc(g.updated)+'</p>'+
-    '<button type="button" class="btn btn-ghost btn-block" data-guide="'+g.slug+'" aria-label="Read guide: '+esc(g.title)+'">Read guide</button></article>';
+    '<a class="btn btn-ghost btn-block" href="#/blog/'+g.slug+'" aria-label="Read guide: '+esc(g.title)+'">Read guide</a></article>';
 }
 var GUIDE_CATS={"what-are-rewards":"Basics","cash-back-or-travel":"Basics","intro-offers":"Basics",
 "chase-524":"Basics","annual-fees-worth-it":"Basics","five-ways-people-waste-points":"Basics",
@@ -890,7 +1085,7 @@ $$("#blog-filters [data-filter]").forEach(function(btn){
 renderBlog("All");
 function openGuide(slug){
   var g=null; GUIDES.forEach(function(x){if(x.slug===slug)g=x});
-  if(!g)return;
+  if(!g)return false;
   var related=GUIDES.filter(function(x){return x.slug!==g.slug})
     .sort(function(a,b){return (b.cat===g.cat)-(a.cat===g.cat)})
     .slice(0,3);
@@ -898,39 +1093,32 @@ function openGuide(slug){
   var art=$("#blog-article");
   art.classList.remove("hidden");
   art.innerHTML='<article class="guide">'+
-    '<button type="button" class="backlink" id="guide-back">← All guides</button>'+
+    '<a class="backlink" href="#/blog" style="display:inline-flex;align-items:center;text-decoration:none">← All guides</a>'+
     '<p class="tag">'+esc(g.tag)+'</p>'+
-    '<h2 class="section" style="margin-top:.3rem">'+esc(g.title)+"</h2>"+
+    '<h2 class="section" id="guide-heading" tabindex="-1" style="margin-top:.3rem">'+esc(g.title)+"</h2>"+
     '<p class="meta">Updated '+esc(g.updated)+"</p>"+
     '<div style="margin:1rem 0">'+disclosureHTML()+"</div>"+
     '<div class="body">'+g.body.map(function(p){return "<p>"+esc(p)+"</p>"}).join("")+"</div>"+
     '<div class="card"><h3>See your own numbers</h3><p>Run the free calculator with your monthly category spending, or get the full setup with the Deep Dive.</p>'+
     '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">'+
-    '<a class="btn btn-primary" href="#calculator">Free calculator</a>'+
-    '<a class="btn btn-ghost" href="#deep-dive">Deep Dive — $200</a>'+
-    '<a class="btn btn-ghost" href="#trip-ideas">Trip Ideas</a></div></div>'+
+    '<a class="btn btn-primary" href="#/calculator">Free calculator</a>'+
+    '<a class="btn btn-ghost" href="#/deep-dive">Deep Dive — $200</a>'+
+    '<a class="btn btn-ghost" href="#/trip-ideas">Trip Ideas</a></div></div>'+
     '<h3 style="margin:1.8rem 0 .8rem;font-size:1.3rem">Related guides</h3>'+
     '<div class="grid grid-3">'+related.map(guideCard).join("")+"</div>"+
-    '<p style="margin-top:1rem"><button type="button" class="backlink" id="guide-back-2">← Back to all guides</button></p>'+
+    '<p style="margin-top:1rem"><a class="backlink" href="#/blog" style="display:inline-flex;align-items:center;text-decoration:none">← Back to all guides</a></p>'+
     "</article>";
-  $("#guide-back").addEventListener("click",closeGuide);
-  $("#guide-back-2").addEventListener("click",closeGuide);
-  document.getElementById("blog").scrollIntoView();
+  return true;
 }
 function closeGuide(){
   $("#blog-article").classList.add("hidden");
   $("#blog-article").innerHTML="";
   $("#blog-index").classList.remove("hidden");
-  document.getElementById("blog").scrollIntoView();
 }
-document.addEventListener("click",function(e){
-  var t=e.target.closest?e.target.closest("[data-guide]"):null;
-  if(t)openGuide(t.getAttribute("data-guide"));
-});
 
 /* ================= best cards ================= */
 $("#card-grid").innerHTML=CARDS.map(function(c){
-  return '<article class="card"><h3>'+esc(c.name)+' <span class="tag">Placeholder</span></h3>'+
+  return '<article class="card card-tile"><div class="card-art art-'+c.category+'" aria-hidden="true"><span class="card-art-chip"></span><span class="card-art-cat">'+esc(CAT_LABEL[c.category])+'</span><span class="card-art-dots">•••• ••••</span></div><h3>'+esc(c.name)+' <span class="tag">Placeholder</span></h3>'+
     '<p style="color:var(--text);font-weight:600">'+esc(c.headline)+"</p><p>"+esc(c.desc)+"</p>"+
     '<p class="meta">Last updated December 30, 2026 · Annual fee: placeholder, to be confirmed · Intro offer: placeholder, to be confirmed</p>'+
     '<details class="card" style="border:none;padding:.4rem 0 0"><summary>Who it\'s for, pros &amp; cons</summary>'+
@@ -1017,8 +1205,8 @@ $("#calc-form").addEventListener("submit",function(e){
     disclosureHTML()+
     '<button type="button" class="btn btn-ghost btn-block" disabled style="margin-top:.8rem" aria-label="Apply link not active yet">Affiliate link pending approval — not active yet</button>'+
     '<div class="upsell">'+
-    '<div class="card"><p class="tag">$200 one time</p><h3>Deep Dive setup</h3><p>'+esc(upsellReason)+'</p><a class="btn btn-primary btn-block" href="#deep-dive">See the Deep Dive</a></div>'+
-    '<div class="card"><p class="tag">$79 / $99 / $249</p><h3>Trip Ideas</h3><p>Already sitting on points? Get three trip ideas with transfer paths and booking steps.</p><a class="btn btn-ghost btn-block" href="#trip-ideas">See Trip Ideas</a></div>'+
+    '<div class="card"><p class="tag">$200 one time</p><h3>Deep Dive setup</h3><p>'+esc(upsellReason)+'</p><a class="btn btn-primary btn-block" href="#/deep-dive">See the Deep Dive</a></div>'+
+    '<div class="card"><p class="tag">$79 / $99 / $249</p><h3>Trip Ideas</h3><p>Already sitting on points? Get three trip ideas with transfer paths and booking steps.</p><a class="btn btn-ghost btn-block" href="#/trip-ideas">See Trip Ideas</a></div>'+
     "</div></div>";
   $("#calc-result").scrollIntoView({block:"nearest"});
 });
@@ -1105,6 +1293,88 @@ $("#deep-form").addEventListener("submit",function(e){
     (sessionRef?" If someone sent you, enter creator code "+sessionRef+" at checkout.":"");
   note.classList.remove("hidden");
 });
+
+/* ================= page router (hash routes, single-file friendly) =================
+   #/ home · #/calculator · #/best-cards · #/trip-ideas · #/deep-dive
+   #/blog · #/blog/<guide-slug> · #/about
+   Legacy anchors (#calculator, #blog, ...) are mapped to the new routes. */
+var PAGE_TITLES={
+  "home":"The Card Audit — Earn more points. Use them for trips.",
+  "calculator":"Free Best-Card Calculator — The Card Audit",
+  "best-cards":"Best Cards by Category — The Card Audit",
+  "trip-ideas":"Trip Ideas — The Card Audit",
+  "deep-dive":"Deep Dive Setup ($200) — The Card Audit",
+  "blog":"Blog & Guides — The Card Audit",
+  "about":"About & Disclosure — The Card Audit"
+};
+var PAGE_HEADINGS={"home":"home-heading","calculator":"calc-heading","best-cards":"best-heading",
+  "trip-ideas":"trip-heading","deep-dive":"deep-heading","blog":"blog-heading","about":"about-heading"};
+var LEGACY_ROUTES={"top":"home","home":"home","calculator":"calculator","best-cards":"best-cards",
+  "trip-ideas":"trip-ideas","deep-dive":"deep-dive","blog":"blog","about":"about"};
+function parseRoute(){
+  var hash=window.location.hash||"";
+  if(hash===""||hash==="#"||hash==="#/")return{route:"home",slug:"",canonical:"#/"};
+  if(hash.indexOf("#/")!==0){
+    var legacy=hash.slice(1);
+    if(LEGACY_ROUTES[legacy]){
+      var r=LEGACY_ROUTES[legacy];
+      return{route:r,slug:"",canonical:r==="home"?"#/":"#/"+r};
+    }
+    return{route:"home",slug:"",canonical:"#/"};
+  }
+  var parts=hash.slice(2).split("/").filter(function(x){return x!==""});
+  if(parts.length===0)return{route:"home",slug:"",canonical:"#/"};
+  if(parts[0]==="blog"&&parts.length===2)
+    return{route:"blog",slug:decodeURIComponent(parts[1]),canonical:hash};
+  if(parts.length===1&&PAGE_TITLES[parts[0]])
+    return{route:parts[0],slug:"",canonical:"#/"+parts[0]};
+  return{route:"home",slug:"",canonical:"#/"};
+}
+var currentRoute=null;
+function renderRoute(isInitial){
+  var parsed=parseRoute();
+  var route=parsed.route, slug=parsed.slug;
+  /* Normalize legacy/unknown hashes without adding a history entry,
+     preserving ?ref= / ?paid= in the query string. */
+  if(window.location.hash!==parsed.canonical){
+    try{window.history.replaceState(null,"",window.location.pathname+window.location.search+parsed.canonical);}
+    catch(e){/* hash-only fallback below still renders the right page */}
+  }
+  var guide=null;
+  if(route==="blog"&&slug){
+    GUIDES.forEach(function(g){if(g.slug===slug)guide=g});
+    if(!guide){route="blog";slug="";}
+  }
+  $$("[data-page]").forEach(function(el){
+    el.hidden=el.getAttribute("data-page")!==route;
+  });
+  $$("nav.main a[data-route]").forEach(function(a){
+    if(a.getAttribute("data-route")===route)a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  if(route==="blog"){
+    if(guide)openGuide(guide.slug); else closeGuide();
+  }
+  document.title=guide?guide.title+" — The Card Audit":PAGE_TITLES[route];
+  /* Instant jump to the top of the new page (CSS smooth-scroll would
+     otherwise animate through the new page's content). */
+  var docEl=document.documentElement, prevBehavior=docEl.style.scrollBehavior;
+  docEl.style.scrollBehavior="auto";
+  window.scrollTo(0,0);
+  docEl.style.scrollBehavior=prevBehavior;
+  if(!isInitial){
+    var headingId=guide?"guide-heading":PAGE_HEADINGS[route];
+    var heading=headingId?document.getElementById(headingId):null;
+    if(heading&&heading.focus)heading.focus({preventScroll:true});
+    if(gaLoaded&&window.gtag){
+      window.gtag("event","page_view",{page_title:document.title,
+        page_path:window.location.pathname+(guide?"#/blog/"+guide.slug:(route==="home"?"#/":"#/"+route))});
+    }
+  }
+  currentRoute=route;
+}
+window.addEventListener("hashchange",function(){renderRoute(false)});
+renderRoute(true);
 </script>
 </body>
 </html>
